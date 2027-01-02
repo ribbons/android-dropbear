@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-# Copyright © 2020-2026 Matt Robinson
+# Copyright © 2020-2027 Matt Robinson
 #
 # SPDX-License-Identifier: MIT
 
@@ -45,7 +45,8 @@ echo "$builtfrom" > ../buildinfo/builtfrom
     AR="$toolchain/bin/llvm-ar" \
     CC="$toolchain/bin/$TARGET$PLATFORM-clang" \
     RANLIB="$toolchain/bin/llvm-ranlib" \
-    STRIP="$toolchain/bin/llvm-strip"
+    STRIP="$toolchain/bin/llvm-strip" \
+    LDFLAGS="-Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384"
 
 cp ../localoptions.h .
 
